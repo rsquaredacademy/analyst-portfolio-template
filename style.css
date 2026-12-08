@@ -1,0 +1,163 @@
+/* Portfolio template styles. You don't need to edit this file.
+   To change the accent colour, change --accent below. */
+
+:root {
+  color-scheme: light;
+  --ink: #172638;
+  --muted: #4c6273;
+  --accent: #075c58;
+  --line: #cad7db;
+  --soft: #edf5f4;
+  --page: #f6f8fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  background: #fff;
+  padding: 8px 12px;
+  z-index: 1;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #a15d00; outline-offset: 3px; }
+
+.intro {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 40px 0 28px;
+}
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.headline {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.links a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 34px 0 12px;
+}
+
+.about p { margin: 0 0 12px; max-width: 65ch; }
+
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  align-content: start;
+}
+
+/* Lines up the title, label, question, steps, finding and button
+   across cards in the same row. */
+@supports (grid-template-rows: subgrid) {
+  .card {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+.card h3 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.card p { margin: 0 0 10px; }
+
+.label {
+  justify-self: start;
+  align-self: start;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 650;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* Keeps every card's button at the bottom of the card. */
+.card p:last-child { align-self: end; margin: 0; padding-top: 6px; }
+
+.button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.button:hover { background: #054744; }
+
+.credit { margin: 0; font-size: 0.85rem; }
+.credit a { color: var(--muted); display: inline-block; min-height: 44px; padding: 10px 0; }
+
+footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding-top: 26px;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 480px) {
+  .intro { padding: 28px 0 20px; }
+  h1 { font-size: 1.75rem; }
+  .cards { grid-template-columns: 1fr; }
+}
